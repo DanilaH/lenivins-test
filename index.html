@@ -12,7 +12,7 @@
   --risk:#a34b27;--risk-bg:#fff2e8;--positive:#176349;--positive-bg:#e6f2ed;--slate:#8e9cac;
   --round:12px;--max:1200px
 }
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scrollbar-gutter:stable}
 body{margin:0;background:var(--page);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.5}
 button,input,a{font:inherit}button{cursor:pointer}a{color:var(--blue)}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ecae43;outline-offset:3px}
 h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.2;letter-spacing:-.035em}h1{font-size:clamp(29px,3.4vw,42px);font-weight:690}h2{font-size:25px;font-weight:680}h3{font-size:18px;font-weight:650}
@@ -222,6 +222,45 @@ section{scroll-margin-top:20px}
   .final{padding:20px 16px}.final h2{font-size:23px}.steps{grid-template-columns:1fr;gap:12px}
   .footer{display:block}.footer span{display:block;margin-bottom:5px}
 }
+
+/* Cohesive report surface: one shared comparison, not two height-matched tiles. */
+.evidence{background:var(--panel);border:1px solid var(--line);border-radius:var(--round);gap:0;margin-bottom:22px;align-items:start;overflow:hidden}
+.evidence>.panel{background:transparent;border:0;border-radius:0;padding:24px 28px}
+.evidence>.panel+.panel{border-left:1px solid var(--line);padding-left:28px}
+.evidence .panel-title{margin-bottom:13px}
+.evidence .plot{grid-template-rows:170px 25px}
+.evidence .detail-line{margin-top:12px;padding-top:10px}
+.evidence .selected-hot{margin-top:11px}
+.evidence .signal .panel-title{margin-bottom:13px}
+.evidence .signal hr{margin:17px 0 14px}
+.evidence .signal .signal-insight{margin-top:10px}
+.evidence .launch-line{margin-top:5px}
+.detail-trigger{display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;background:none;border:0;border-radius:4px;color:var(--blue);padding:7px 2px;min-height:44px;font-size:14px;line-height:1.4;font-weight:600;text-align:left;cursor:pointer}
+.detail-trigger .info{border:1px solid #8099bb;width:16px;height:16px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:700;line-height:1;flex:0 0 16px}
+.detail-trigger:hover{text-decoration:underline;text-underline-offset:3px}
+.detail-footer{display:flex;justify-content:flex-start;align-items:center;border-top:1px solid var(--line);margin-top:10px;padding-top:2px}
+.detail-dialog{border:1px solid #d7e0ea;border-radius:12px;padding:0;width:min(600px,calc(100% - 32px));max-height:min(82vh,720px);overflow:auto;color:var(--text);background:#fff;box-shadow:0 18px 70px #17233333}
+.detail-dialog::backdrop{background:#17233372}
+.detail-dialog .dialog-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;border-bottom:1px solid var(--line)}
+.detail-dialog h2{font-size:22px;letter-spacing:-.025em}
+.detail-dialog .close{border:1px solid var(--line);border-radius:6px;background:white;color:var(--secondary);font-size:24px;line-height:1;width:44px;height:44px;min-width:44px;display:grid;place-items:center}
+.detail-dialog .close:hover{background:#eef2f6}
+.detail-dialog .dialog-body{padding:18px 24px 24px}
+.detail-dialog .data-row{display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.detail-dialog .data-row span{color:var(--secondary)}
+.detail-dialog .data-row strong{white-space:nowrap}
+.detail-dialog .note{font-size:14px;color:var(--secondary);margin:12px 0 0;line-height:1.55}
+.detail-dialog .steps{display:grid;grid-template-columns:1fr;gap:14px;margin:0}
+.detail-dialog .steps article{border-top:0;border-left:2px solid #b6c7dc;padding:0 0 0 12px}
+.detail-dialog .steps h3{font-size:17px}
+.detail-dialog .steps p{font-size:15px}
+.detail-dialog .ops-table td:last-child{white-space:nowrap}
+html.modal-open{overflow:hidden}
+.final .detail-footer{margin-top:13px}
+@media(max-width:1050px){.evidence>.panel{padding:22px}.evidence>.panel+.panel{padding-left:22px}}
+@media(max-width:980px){.evidence{grid-template-columns:1fr;gap:0}.evidence>.panel+.panel{border-left:0;border-top:1px solid var(--line);padding-left:22px}}
+@media(max-width:600px){.evidence{margin-bottom:16px;border-radius:10px}.evidence>.panel,.evidence>.panel+.panel{padding:18px 16px}.evidence .plot{grid-template-rows:154px 24px}.detail-dialog .dialog-header{padding:16px}.detail-dialog .dialog-body{padding:15px 16px 20px}.detail-dialog h2{font-size:19px}.detail-dialog .data-row{gap:10px;font-size:14px}}
+
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -236,7 +275,7 @@ section{scroll-margin-top:20px}
 <div><p class="context">Отдел продаж · управленческий отчёт</p><h1 id="main-title">Свой отдел продаж: начать с пилота</h1>
 <p class="lead">Взять обработку обычного потока на себя, усилить вечерние смены и сохранить подрядчика для пиковых дней.</p>
 <div class="brief"><button class="action" id="recommend">Показать рекомендацию</button><p class="caveat">Экономический эффект потребуется подтвердить на пилоте.</p></div></div>
-<aside class="headcount"><p class="eyebrow">Расчётный штат после пилота</p><strong class="figure">12–13</strong><p class="caption"><b>10 базовых</b> сотрудников и 2–3 на отсутствия.<br>7 менеджеров одновременно в смене.</p></aside>
+<aside class="headcount"><p class="eyebrow">Расчётный штат после пилота</p><strong class="figure">12–13</strong><p class="caption"><b>10 базовых</b> сотрудников и 2–3 на отсутствия.<br>7 — расчётный минимум по суточной трудоёмкости.</p></aside>
 </section>
 <div class="evidence">
 <section id="flow" class="panel" aria-labelledby="flow-title">
@@ -249,7 +288,7 @@ section{scroll-margin-top:20px}
 <div class="month-axis"><span data-month="0">Июнь</span><span data-month="1">Июль</span><span data-month="2" class="active">Август</span></div></div>
 <div class="selected-hot"><span>Горячие заявки в выбранном месяце</span><strong><span id="hotKpi">18</span> / день</strong></div>
 <p class="detail-line" id="periodDetail" aria-live="polite"><strong>Август:</strong> +39% тёплых контактов к июлю.</p><p class="launch-line">В дни запуска — <b>420</b> контактов в среднем, до <b>690</b> в пике. Обычно 2 дня.</p>
-<details class="more"><summary>Подробнее о запусках</summary><div class="data-row"><span>Горячие заявки в пике</span><strong>86 / день</strong></div><p class="note">В августе примерно 1 горячая заявка на 9,8 тёплого контакта.</p></details>
+<div class="detail-footer"><button type="button" class="detail-trigger" data-open="launchDetails" aria-haspopup="dialog"><span class="info" aria-hidden="true">i</span>Показатели запуска</button></div>
 </section>
 <section id="speed" class="panel signal" aria-labelledby="speed-title">
 <div class="panel-title"><div><h2 id="speed-title">Ответы запаздывают</h2><p>Обработка обращений подрядчиком</p></div></div>
@@ -260,7 +299,7 @@ section{scroll-margin-top:20px}
 <div class="evening-bar" role="img" aria-label="64 процента контактов с 18:30 до 22:30, 36 процентов в остальное время"><span></span><span></span></div>
 <div class="evening-labels"><span><b>18:30–22:30</b></span><span>Остальное время</span></div>
 <p class="signal-insight">Нужно перенести часть ресурсов на вечер и выделить отдельную очередь горячих заявок.</p>
-<details class="more"><summary>Подробнее о времени ответа</summary><div class="data-row"><span>Первым отвечает только автоматика</span><strong>65%</strong></div><p class="note">Это самостоятельные показатели, не последовательные этапы.</p></details>
+<div class="detail-footer"><button type="button" class="detail-trigger" data-open="speedDetails" aria-haspopup="dialog"><span class="info" aria-hidden="true">i</span>Показатели скорости ответа</button></div>
 </section>
 </div>
 <section class="panel wide" id="funnel" aria-labelledby="funnel-title">
@@ -289,19 +328,24 @@ section{scroll-margin-top:20px}
 <div class="capacity-row actual"><div class="lab"><span>Мощность вашей смены</span><b id="capacity">49 ч</b></div><div class="rail"><i id="actualBar" style="width:100%"></i></div></div></div>
 <div class="capacity-summary"><div><strong id="load">6,9 ч</strong><span>на одного менеджера</span></div><div><strong id="required">7</strong><span>менеджеров минимум в смене</span></div></div>
 </div></div>
-<div class="roster"><h3>Постоянная команда для обычного дня</h3><div class="roster-steps"><div><strong class="number">7</strong><span class="label">одновременно в смене</span></div><div><strong class="number">10</strong><span class="label">штат при 5/2, покрытие 7 дней</span></div><div><strong class="number">12–13</strong><span class="label">с резервом на отпуска и болезни</span></div></div><p class="explanation">В дни запуска оценочно нужны 17–27 менеджеров в смене, но временно. Не набирать постоянный штат по пику.</p></div>
-<details class="more"><summary>Формулы и допущения</summary><p class="note">48 ÷ 7 = 6,86, округляем до 7 в смене. При 6 сменах в неделю: 7 × 7 ÷ 6 ≈ 9 человек. При 5/2: 7 × 7 ÷ 5 ≈ 10. Резерв 15–20% недоступности: 10 ÷ 0,85…0,80 → 12–13.</p><div class="data-row"><span>Запуск, оценка 114,5 ч / день</span><strong>17 в смене (+10)</strong></div><div class="data-row"><span>Максимальный пик, оценка 188,2 ч / день</span><strong>27 в смене (+20)</strong></div><p class="note">Линейная сценарная модель от тёплого потока относительно августа (420 или 690 вместо 176). Реальная трудоёмкость пика неизвестна; горячие заявки отдельно не суммируются. Выбор месяца выше влияет исключительно на график потока.</p></details>
+<div class="roster"><h3>Расчётная команда для обычного дня</h3><div class="roster-steps"><div><strong class="number">7</strong><span class="label">одновременно в смене</span></div><div><strong class="number">10</strong><span class="label">штат при 5/2, покрытие 7 дней</span></div><div><strong class="number">12–13</strong><span class="label">с резервом на отпуска и болезни</span></div></div><p class="explanation">7 — суточный минимум по трудоёмкости, не гарантия ответа за 15 минут. В дни запуска оценочно нужны 17–27 в смене временно.</p></div>
+<div class="detail-footer"><button type="button" class="detail-trigger" data-open="modelDetails" aria-haspopup="dialog"><span class="info" aria-hidden="true">i</span>Формулы и допущения</button></div>
 </section>
 <section class="panel ops" id="team" aria-labelledby="team-title">
 <div class="ops-overview"><div><h2 id="team-title">Текущая работа аутсорсинга</h2><p>Важно не только количество действий, но и их распределение по времени.</p></div><div class="numbers"><b>9,2</b> в смене &nbsp;·&nbsp; <b>6,2 ч</b> активности / человек</div></div>
-<details class="more"><summary>Все показатели команды</summary><table class="ops-table"><tbody><tr><td>Менеджеров в штате</td><td>12</td></tr><tr><td>Среднее в смене</td><td>9,2</td></tr><tr><td>Попытки звонка / менеджера в день</td><td>96</td></tr><tr><td>Сообщения / менеджера в день</td><td>118</td></tr><tr><td>Телефония, включая гудки</td><td>128 мин / день</td></tr><tr><td>Зафиксированная активность</td><td>6,2 ч / менеджера</td></tr><tr><td>Обработка заявок</td><td>7 дней / неделю</td></tr></tbody></table><p class="note">9,2 × 6,2 ≈ 57 часов зафиксированной активности в день. Это не то же самое, что 48 часов полезной потребности в работе, поэтому разность не показывает свободную мощность.</p></details>
+<div class="detail-footer"><button type="button" class="detail-trigger" data-open="teamDetails" aria-haspopup="dialog"><span class="info" aria-hidden="true">i</span>Все показатели команды</button></div>
 </section>
 <section class="final" id="decision" aria-labelledby="decision-title"><h2 id="decision-title">Решение о переходе</h2>
 <p class="lead">Тестировать свою команду на сопоставимой части потока. После проверки качества масштабировать, оставив внешний резерв на запуски.</p>
-<details id="recommendation"><summary>План пилота и критерии сравнения</summary><div class="steps"><article><h3>1. Пилотная линия</h3><p>Вечернее покрытие 18:30–22:30 и приоритет горячих заявок.</p></article><article><h3>2. Проверка результата</h3><p>Сравнить время первого касания, долю ответов за 15 минут, оплату за 14 дней и затраты на продажу.</p></article><article><h3>3. Масштабирование</h3><p>При устойчивом улучшении комплектовать штат и подключать подрядчика на пики.</p></article></div></details>
+<div class="detail-footer"><button type="button" class="detail-trigger" data-open="recommendation" aria-haspopup="dialog"><span class="info" aria-hidden="true">i</span>План пилота и критерии сравнения</button></div>
 <p class="caveat">Данных об оплате подрядчика, окладах и выручке нет. Финансовую выгоду полного перехода пока нельзя подтвердить.</p></section>
 <footer class="footer"><span>NovaSkill · данные тестового задания, все значения условные.</span><span>Источники: CRM, телефония, платформа курса.</span></footer>
 </main>
+<dialog class="detail-dialog" id="launchDetails" aria-labelledby="launchDetailsTitle"><div class="dialog-header"><h2 id="launchDetailsTitle">Показатели запуска</h2><button type="button" class="close" aria-label="Закрыть" data-close autofocus>×</button></div><div class="dialog-body"><div class="data-row"><span>Средний поток запуска</span><strong>420 / день</strong></div><div class="data-row"><span>Максимальный поток</span><strong>690 / день</strong></div><div class="data-row"><span>Обычная длительность пика</span><strong>2 дня</strong></div><div class="data-row"><span>Горячие заявки в пике</span><strong>86 / день</strong></div><p class="note">В августе примерно 1 горячая заявка на 9,8 тёплого контакта.</p></div></dialog>
+<dialog class="detail-dialog" id="speedDetails" aria-labelledby="speedDetailsTitle"><div class="dialog-header"><h2 id="speedDetailsTitle">Показатели скорости ответа</h2><button type="button" class="close" aria-label="Закрыть" data-close autofocus>×</button></div><div class="dialog-body"><div class="data-row"><span>Ответ за 15 минут</span><strong>6%</strong></div><div class="data-row"><span>Ответ за 3 рабочих часа</span><strong>34%</strong></div><div class="data-row"><span>Первым отвечает только автоматика</span><strong>65%</strong></div><p class="note">Это самостоятельные показатели, не последовательные этапы.</p></div></dialog>
+<dialog class="detail-dialog" id="modelDetails" aria-labelledby="modelDetailsTitle"><div class="dialog-header"><h2 id="modelDetailsTitle">Формулы и допущения</h2><button type="button" class="close" aria-label="Закрыть" data-close autofocus>×</button></div><div class="dialog-body"><p class="note">48 ÷ 7 = 6,86, округляем до 7 в смене. При 6 сменах в неделю: 7 × 7 ÷ 6 ≈ 9 человек. При 5/2: 7 × 7 ÷ 5 ≈ 10. Резерв 15–20% недоступности: 10 ÷ 0,85…0,80 → 12–13.</p><div class="data-row"><span>Запуск, оценка 114,5 ч / день</span><strong>17 в смене (+10)</strong></div><div class="data-row"><span>Максимальный пик, оценка 188,2 ч / день</span><strong>27 в смене (+20)</strong></div><p class="note">Линейная сценарная модель от тёплого потока относительно августа (420 или 690 вместо 176). Реальная трудоёмкость пика неизвестна; горячие заявки отдельно не суммируются. Выбор месяца выше влияет исключительно на график потока.</p></div></dialog>
+<dialog class="detail-dialog" id="teamDetails" aria-labelledby="teamDetailsTitle"><div class="dialog-header"><h2 id="teamDetailsTitle">Все показатели команды</h2><button type="button" class="close" aria-label="Закрыть" data-close autofocus>×</button></div><div class="dialog-body"><table class="ops-table"><tbody><tr><td>Менеджеров в штате</td><td>12</td></tr><tr><td>Среднее в смене</td><td>9,2</td></tr><tr><td>Попытки звонка / менеджера в день</td><td>96</td></tr><tr><td>Сообщения / менеджера в день</td><td>118</td></tr><tr><td>Телефония, включая гудки</td><td>128 мин / день</td></tr><tr><td>Зафиксированная активность</td><td>6,2 ч / менеджера</td></tr><tr><td>Обработка заявок</td><td>7 дней / неделю</td></tr></tbody></table><p class="note">9,2 × 6,2 ≈ 57 часов зафиксированной активности в день. Это не то же самое, что 48 часов полезной потребности в работе, поэтому разность не показывает свободную мощность.</p></div></dialog>
+<dialog class="detail-dialog" id="recommendation" aria-labelledby="recommendationTitle"><div class="dialog-header"><h2 id="recommendationTitle">План пилота и критерии сравнения</h2><button type="button" class="close" aria-label="Закрыть" data-close autofocus>×</button></div><div class="dialog-body"><div class="steps"><article><h3>1. Пилотная линия</h3><p>Вечернее покрытие 18:30–22:30, почасовая нагрузка и приоритет горячих заявок. Проверить SLA 15 минут.</p></article><article><h3>2. Проверка результата</h3><p>Сравнить время первого касания, долю ответов за 15 минут, оплату за 14 дней и затраты на продажу.</p></article><article><h3>3. Масштабирование</h3><p>При устойчивом улучшении комплектовать штат и подключать подрядчика на пики.</p></article></div></div></dialog>
 <script>
 'use strict';
 const periods=[{w:92,h:9,label:'Июнь'},{w:127,h:14,label:'Июль'},{w:176,h:18,label:'Август'}];
@@ -330,7 +374,7 @@ function calc(){
  el('statusDetail').textContent=(delta<0?'−':'+')+fmt(gap,Number.isInteger(gap)?0:1)+' ч мощности';
  el('needBar').style.width=h/scale*100+'%';el('actualBar').style.width=cap/scale*100+'%';
  el('setMinimum').textContent='Подставить расчётный минимум: '+req;
- el('modelNote').textContent=scenario==='base'?'Текущий поток: 48 полезных часов в день. Каждый менеджер работает 7 полезных часов за смену.':'Оценка по тёплому потоку: 48 ч × '+scenarios[scenario].w+' / 176. Это оценка, не замер: трудоёмкость пика неизвестна.';
+ el('modelNote').textContent=scenario==='base'?'Текущий поток: 48 полезных часов в день. Каждый менеджер работает 7 полезных часов за смену.':'Расчёт по тёплому потоку: 48 ч × '+scenarios[scenario].w+' / 176. Это не замер: трудоёмкость пика неизвестна.';
  el('minus').disabled=n<=1;el('plus').disabled=n>=30;
 }
 function scenarioChange(s){scenario=s;selectGroup('scenario','scenario',s);calc()}
@@ -340,7 +384,15 @@ el('funnelType').addEventListener('click',e=>{const b=e.target.closest('[data-ty
 el('scenario').addEventListener('click',e=>{const b=e.target.closest('[data-scenario]');if(b)scenarioChange(b.dataset.scenario)});
 el('managers').addEventListener('input',calc);el('minus').addEventListener('click',()=>adjust(-1));el('plus').addEventListener('click',()=>adjust(1));
 el('setMinimum').addEventListener('click',()=>{el('managers').value=Math.ceil(need()/7);calc()});
-el('recommend').addEventListener('click',()=>{el('recommendation').open=true;el('decision').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});el('recommendation').querySelector('summary').focus({preventScroll:true})});
+let returnFocus=null;
+function openDetails(id,trigger){const d=el(id);returnFocus=trigger;document.documentElement.classList.add('modal-open');d.showModal()}
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openDetails(b.dataset.open,b)));
+document.querySelectorAll('dialog.detail-dialog').forEach(d=>{
+ d.querySelector('[data-close]').addEventListener('click',()=>d.close());
+ d.addEventListener('close',()=>{document.documentElement.classList.remove('modal-open');returnFocus?.focus({preventScroll:true});returnFocus=null});
+ d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});
+});
+el('recommend').addEventListener('click',e=>openDetails('recommendation',e.currentTarget));
 period(2);funnel('hot');scenarioChange('base');
 </script>
 </body>
