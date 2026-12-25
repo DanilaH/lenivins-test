@@ -237,11 +237,17 @@ section{scroll-margin-top:20px}
 .evidence .launch-line{margin-top:5px}
 .detail-trigger{display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;background:none;border:0;border-radius:4px;color:var(--blue);padding:7px 2px;min-height:44px;font-size:14px;line-height:1.4;font-weight:600;text-align:left;cursor:pointer}
 .detail-trigger .info{border:1px solid #8099bb;width:16px;height:16px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:700;line-height:1;flex:0 0 16px}
-.detail-trigger:hover{text-decoration:underline;text-underline-offset:3px}
+.detail-trigger:hover,.tabs button:hover:not([aria-pressed=true]),.scenario-tabs button:hover:not([aria-pressed=true]){background:#eef3f9;color:#244b79}
+.tabs button[aria-pressed=true]:hover,.scenario-tabs button[aria-pressed=true]:hover{background:#e4edf8}
+.detail-trigger:active,.tabs button[aria-pressed]:active,.scenario-tabs button[aria-pressed]:active{background:#dce8f6;color:#244b79}
+.detail-trigger:focus-visible,.tabs button:focus-visible,.scenario-tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.evidence .selected-hot>span,.evidence .detail-line{font-size:14px;color:#415164}
+.evidence .launch-line{font-size:14px;line-height:19px;color:#415164}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .detail-footer{display:flex;justify-content:flex-start;align-items:center;border-top:1px solid var(--line);margin-top:10px;padding-top:2px}
 .detail-dialog{border:1px solid #d7e0ea;border-radius:12px;padding:0;width:min(600px,calc(100% - 32px));max-height:min(82vh,720px);overflow:auto;color:var(--text);background:#fff;box-shadow:0 18px 70px #17233333}
 .detail-dialog::backdrop{background:#17233372}
-.detail-dialog .dialog-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;border-bottom:1px solid var(--line)}
+.detail-dialog .dialog-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1;background:#fff}
 .detail-dialog h2{font-size:22px;letter-spacing:-.025em}
 .detail-dialog .close{border:1px solid var(--line);border-radius:6px;background:white;color:var(--secondary);font-size:24px;line-height:1;width:44px;height:44px;min-width:44px;display:grid;place-items:center}
 .detail-dialog .close:hover{background:#eef2f6}
@@ -274,7 +280,7 @@ html.modal-open{overflow:hidden}
 <section class="report-head" aria-labelledby="main-title">
 <div><p class="context">Отдел продаж · управленческий отчёт</p><h1 id="main-title">Свой отдел продаж: начать с пилота</h1>
 <p class="lead">Взять обработку обычного потока на себя, усилить вечерние смены и сохранить подрядчика для пиковых дней.</p>
-<div class="brief"><button class="action" id="recommend">Показать рекомендацию</button><p class="caveat">Экономический эффект потребуется подтвердить на пилоте.</p></div></div>
+<div class="brief"><button class="action" id="recommend" aria-haspopup="dialog">Показать рекомендацию</button><p class="caveat">Экономический эффект потребуется подтвердить на пилоте.</p></div></div>
 <aside class="headcount"><p class="eyebrow">Расчётный штат после пилота</p><strong class="figure">12–13</strong><p class="caption"><b>10 базовых</b> сотрудников и 2–3 на отсутствия.<br>7 — расчётный минимум по суточной трудоёмкости.</p></aside>
 </section>
 <div class="evidence">
@@ -287,7 +293,8 @@ html.modal-open{overflow:hidden}
 <div class="chart-area"><div class="bar-month" data-month="0"><div class="column" style="height:46%"><span>92</span></div></div><div class="bar-month" data-month="1"><div class="column" style="height:63.5%"><span>127</span></div></div><div class="bar-month active" data-month="2"><div class="column" style="height:88%"><span>176</span></div></div></div>
 <div class="month-axis"><span data-month="0">Июнь</span><span data-month="1">Июль</span><span data-month="2" class="active">Август</span></div></div>
 <div class="selected-hot"><span>Горячие заявки в выбранном месяце</span><strong><span id="hotKpi">18</span> / день</strong></div>
-<p class="detail-line" id="periodDetail" aria-live="polite"><strong>Август:</strong> +39% тёплых контактов к июлю.</p><p class="launch-line">В дни запуска — <b>420</b> контактов в среднем, до <b>690</b> в пике. Обычно 2 дня.</p>
+<p class="detail-line" id="periodDetail"><strong>Август:</strong> +39% тёплых контактов к июлю.</p><p class="launch-line">В дни запуска — <b>420</b> контактов в среднем, до <b>690</b> в пике. Обычно 2 дня.</p>
+<span id="periodStatus" class="sr-only" role="status" aria-atomic="true"></span>
 <div class="detail-footer"><button type="button" class="detail-trigger" data-open="launchDetails" aria-haspopup="dialog"><span class="info" aria-hidden="true">i</span>Показатели запуска</button></div>
 </section>
 <section id="speed" class="panel signal" aria-labelledby="speed-title">
@@ -320,14 +327,15 @@ html.modal-open{overflow:hidden}
 <div class="panel-title"><div><h2 id="staff-title">Калькулятор штата</h2><p>Проверьте, хватит ли менеджеров на выбранный поток.</p></div></div>
 <div class="calc-grid"><div class="controls"><h3>Нагрузка</h3>
 <div class="scenario-tabs" id="scenario" role="group" aria-label="Сценарий потока"><button type="button" data-scenario="base" aria-pressed="true">Обычный день</button><button type="button" data-scenario="launch" aria-pressed="false">Запуск</button><button type="button" data-scenario="peak" aria-pressed="false">Макс. пик</button></div>
-<label class="slider-label" for="managers">Менеджеров в смене <output id="workers" for="managers">7</output></label>
+<label class="slider-label" for="managers">Менеджеров в смене <output id="workers" for="managers" aria-live="off">7</output></label>
 <div class="slider-row"><button type="button" id="minus" aria-label="Уменьшить число менеджеров">−</button><input id="managers" type="range" min="1" max="30" step="1" value="7" aria-describedby="modelNote"><button type="button" id="plus" aria-label="Увеличить число менеджеров">+</button></div><div class="range-labels"><span>1</span><span>30</span></div>
 <p class="caption" id="modelNote">Текущий поток: 48 полезных часов в день. Каждый менеджер работает 7 полезных часов за смену.</p><button id="setMinimum" class="min-btn" type="button">Подставить расчётный минимум: 7</button>
-</div><div class="capacity-panel" id="capacityPanel" data-status="balance" aria-live="polite"><div class="status"><strong id="statusLabel">Баланс по часам</strong><span id="statusDetail">+1 ч мощности</span></div>
+</div><div class="capacity-panel" id="capacityPanel" data-status="balance"><div class="status"><strong id="statusLabel">Баланс по часам</strong><span id="statusDetail">+1 ч мощности</span></div>
 <div class="capacity-chart"><div class="capacity-row"><div class="lab"><span>Потребность / день</span><b id="hours">48 ч</b></div><div class="rail"><i id="needBar" style="width:98%"></i></div></div>
 <div class="capacity-row actual"><div class="lab"><span>Мощность вашей смены</span><b id="capacity">49 ч</b></div><div class="rail"><i id="actualBar" style="width:100%"></i></div></div></div>
 <div class="capacity-summary"><div><strong id="load">6,9 ч</strong><span>на одного менеджера</span></div><div><strong id="required">7</strong><span>менеджеров минимум в смене</span></div></div>
 </div></div>
+<span id="calcStatus" class="sr-only" role="status" aria-atomic="true"></span>
 <div class="roster"><h3>Расчётная команда для обычного дня</h3><div class="roster-steps"><div><strong class="number">7</strong><span class="label">одновременно в смене</span></div><div><strong class="number">10</strong><span class="label">штат при 5/2, покрытие 7 дней</span></div><div><strong class="number">12–13</strong><span class="label">с резервом на отпуска и болезни</span></div></div><p class="explanation">7 — суточный минимум по трудоёмкости, не гарантия ответа за 15 минут. В дни запуска оценочно нужны 17–27 в смене временно.</p></div>
 <div class="detail-footer"><button type="button" class="detail-trigger" data-open="modelDetails" aria-haspopup="dialog"><span class="info" aria-hidden="true">i</span>Формулы и допущения</button></div>
 </section>
@@ -354,10 +362,11 @@ const funnelData={warm:[64,18,7],hot:[82,61,43]};
 const el=id=>document.getElementById(id);
 const fmt=(n,d=0)=>n.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
 function selectGroup(id,key,val){el(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===String(val))))}
-function period(i){
+function period(i,announce=false){
  const p=periods[i],prev=periods[i-1];document.querySelectorAll('[data-month]').forEach(n=>n.classList.toggle('active',Number(n.dataset.month)===i));selectGroup('period','period',i);
  el('hotKpi').textContent=p.h;const label=document.createElement('strong');label.textContent=p.label+': ';
  el('periodDetail').replaceChildren(label,document.createTextNode(prev?'+'+Math.round((p.w/prev.w-1)*100)+'% тёплых контактов к '+['','июню','июлю'][i]+'.':'Базовый месяц наблюдения.'));
+ if(announce)el('periodStatus').textContent=p.label+': тёплых контактов '+p.w+', горячих заявок '+p.h+' в день.';
 }
 function funnel(type){
  const nums=funnelData[type];nums.forEach((v,i)=>{el('f'+(i+1)).textContent=v;el('f'+(i+1)+'bar').style.width=v+'%'});
@@ -365,7 +374,7 @@ function funnel(type){
 }
 let scenario='base';
 function need(){return 48*scenarios[scenario].w/176}
-function calc(){
+function calc(announce=false){
  const n=Number(el('managers').value),h=need(),req=Math.ceil(h/7),cap=n*7,delta=cap-h,status=n<req?'deficit':n===req?'balance':'reserve',scale=Math.max(h,cap),gap=Math.round(Math.abs(delta)*10)/10;
  el('workers').value=n;el('workers').textContent=n;
  el('hours').textContent=fmt(h,scenario==='base'?0:1)+' ч';el('capacity').textContent=fmt(cap)+' ч';
@@ -376,14 +385,15 @@ function calc(){
  el('setMinimum').textContent='Подставить расчётный минимум: '+req;
  el('modelNote').textContent=scenario==='base'?'Текущий поток: 48 полезных часов в день. Каждый менеджер работает 7 полезных часов за смену.':'Расчёт по тёплому потоку: 48 ч × '+scenarios[scenario].w+' / 176. Это не замер: трудоёмкость пика неизвестна.';
  el('minus').disabled=n<=1;el('plus').disabled=n>=30;
+ if(announce)el('calcStatus').textContent=scenarios[scenario].label+'. Менеджеров: '+n+'. '+el('statusLabel').textContent+'. '+el('statusDetail').textContent+'. Расчётный минимум: '+req+'.';
 }
-function scenarioChange(s){scenario=s;selectGroup('scenario','scenario',s);calc()}
-function adjust(d){el('managers').value=Math.min(30,Math.max(1,Number(el('managers').value)+d));calc()}
-el('period').addEventListener('click',e=>{const b=e.target.closest('[data-period]');if(b)period(Number(b.dataset.period))});
+function scenarioChange(s,announce=false){scenario=s;selectGroup('scenario','scenario',s);calc(announce)}
+function adjust(d){el('managers').value=Math.min(30,Math.max(1,Number(el('managers').value)+d));calc(true)}
+el('period').addEventListener('click',e=>{const b=e.target.closest('[data-period]');if(b)period(Number(b.dataset.period),true)});
 el('funnelType').addEventListener('click',e=>{const b=e.target.closest('[data-type]');if(b)funnel(b.dataset.type)});
-el('scenario').addEventListener('click',e=>{const b=e.target.closest('[data-scenario]');if(b)scenarioChange(b.dataset.scenario)});
-el('managers').addEventListener('input',calc);el('minus').addEventListener('click',()=>adjust(-1));el('plus').addEventListener('click',()=>adjust(1));
-el('setMinimum').addEventListener('click',()=>{el('managers').value=Math.ceil(need()/7);calc()});
+el('scenario').addEventListener('click',e=>{const b=e.target.closest('[data-scenario]');if(b)scenarioChange(b.dataset.scenario,true)});
+el('managers').addEventListener('input',()=>calc());el('managers').addEventListener('change',()=>calc(true));el('minus').addEventListener('click',()=>adjust(-1));el('plus').addEventListener('click',()=>adjust(1));
+el('setMinimum').addEventListener('click',()=>{el('managers').value=Math.ceil(need()/7);calc(true)});
 let returnFocus=null;
 function openDetails(id,trigger){const d=el(id);returnFocus=trigger;document.documentElement.classList.add('modal-open');d.showModal()}
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openDetails(b.dataset.open,b)));
